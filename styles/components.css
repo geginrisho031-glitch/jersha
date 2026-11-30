@@ -3048,17 +3048,207 @@
   }
 
   .tree-stage {
-    height: clamp(270px, 47vh, 340px);
+    min-height: clamp(250px, 45svh, 340px);
+    height: auto;
   }
 
   .tree-card {
-    padding: 10px 8px 12px;
+    padding: 0 4px;
   }
 
   .tree-sub {
     font-size: 0.84rem;
     margin-top: 4px;
   }
+}
+
+/* ==========================================================================
+   FULL-SCREEN MOBILE LAYOUT FOR #bow-scene, #heart-tree, AND #letter ONLY
+   ========================================================================== */
+#bow-scene,
+#heart-tree,
+#letter {
+  min-height: 100svh;
+  height: 100%;
+  width: 100%;
+  padding: calc(clamp(10px, 1.8vh, 18px) + env(safe-area-inset-top, 0px)) 6px calc(clamp(10px, 1.8vh, 18px) + env(safe-area-inset-bottom, 0px));
+  justify-content: space-between;
+}
+
+#bow-scene > .bow-header,
+#heart-tree > .section-eyebrow,
+#letter > .section-eyebrow {
+  margin-top: 0;
+}
+
+#bow-scene > .scroll-cue,
+#heart-tree > .scroll-cue,
+#letter > .scroll-cue {
+  margin-bottom: 0;
+  margin-top: clamp(4px, 1vh, 8px);
+}
+
+/* 1. Arrow Game (#bow-scene) */
+#bow-scene {
+  gap: 6px;
+}
+
+#bow-scene .bow-title {
+  margin-bottom: 4px;
+}
+
+#bow-scene .bow-card {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  overflow: visible;
+}
+
+#bow-scene .bow-arena {
+  flex: 1 1 auto;
+  width: 100%;
+  height: auto;
+  min-height: clamp(330px, 56svh, 540px);
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  overflow: hidden;
+}
+
+#bow-scene .bow-controls {
+  margin-top: 4px;
+  padding: 0 12px;
+}
+
+/* 2. Heart Tree (#heart-tree) */
+#heart-tree {
+  gap: 4px;
+}
+
+#heart-tree > .section-eyebrow {
+  margin-bottom: 2px;
+}
+
+#heart-tree .tree-card {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 4px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  overflow: visible;
+}
+
+#heart-tree .tree-stage {
+  flex: 1 1 auto;
+  width: 100%;
+  height: auto;
+  min-height: clamp(320px, 54svh, 520px);
+}
+
+#heart-tree.is-zoomed-in .tree-stage {
+  transform: scale(0.97) translateY(4px);
+}
+
+#heart-tree .tree-copy {
+  padding: 6px 12px 4px;
+}
+
+/* 3. Birthday Letter (#letter) */
+#letter > .section-eyebrow {
+  margin-bottom: 4px;
+}
+
+#letter .section-title {
+  margin-bottom: 4px;
+}
+
+#letter .glass-envelope-wrap {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  padding-top: 0;
+}
+
+#letter .glass-envelope-shell {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transform: none;
+}
+
+#letter .glass-envelope-flap {
+  display: none;
+}
+
+#letter .glass-envelope-seal {
+  margin: 2px auto 4px;
+}
+
+#letter .letter-card,
+#letter .glass-envelope-wrap.is-open .letter-card {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 0;
+  padding: 4px 30px 4px 14px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+#letter .letter-card::before {
+  display: none;
+}
+
+#letter .letter-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: calc(100svh - 215px);
+  overflow-y: auto;
+  padding: 4px 4px 4px 0;
+  font-size: clamp(0.98rem, 3.35vw, 1.12rem);
+  line-height: 1.36;
+}
+
+#letter .letter-paragraph {
+  margin: 0 0 9px;
+}
+
+#letter .letter-actions {
+  margin-top: 8px;
 }
 
 @media (max-width: 350px) {
