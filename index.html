@@ -2064,14 +2064,27 @@ body.is-low-perf .section-nav-dots {
 /* ==========================================================================
    7. BIRTHDAY COUNTDOWN (ASIA/KOLKATA)
    ========================================================================== */
-.countdown-card {
-  width: min(100%, 420px);
-  padding: clamp(14px, 2.2vh, 20px) 14px;
+#countdown {
+  justify-content: space-between;
+  padding: calc(clamp(10px, 1.8vh, 18px) + env(safe-area-inset-top, 0px)) 6px calc(clamp(10px, 1.8vh, 18px) + env(safe-area-inset-bottom, 0px));
+}
+
+#countdown > .section-eyebrow {
+  margin-top: 0;
+  margin-bottom: 4px;
+}
+
+#countdown .countdown-card {
+  width: 100%;
+  max-width: 100%;
+  padding: 4px 6px;
   text-align: center;
-  background:
-    radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.85), transparent 45%),
-    radial-gradient(circle at 88% 85%, rgba(247, 226, 218, 0.5), transparent 48%),
-    var(--glass-bg);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .countdown-date-pill {
@@ -2085,7 +2098,7 @@ body.is-low-perf .section-nav-dots {
   font-size: 0.74rem;
   font-weight: 600;
   color: var(--pink-deep);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .countdown-timer-stage {
@@ -2221,8 +2234,8 @@ body.is-low-perf .section-nav-dots {
 }
 
 .countdown-note {
-  margin: 10px auto 0;
-  max-width: 30ch;
+  margin: 8px auto 0;
+  max-width: 32ch;
   font-size: 0.78rem;
   line-height: 1.4;
   color: var(--plum-muted);
@@ -2231,25 +2244,28 @@ body.is-low-perf .section-nav-dots {
 /* Hanging Decorative Chain Photo Gallery */
 .cd-hanging-gallery {
   position: relative;
-  width: min(100%, 400px);
-  margin: clamp(8px, 1.5vh, 14px) auto 0;
-  padding-top: 4px;
+  width: 100%;
+  max-width: 100%;
+  margin: clamp(4px, 1vh, 10px) 0 0;
+  padding: 0;
 }
 
 .cd-chain-swag {
   width: 100%;
-  height: 18px;
+  height: 22px;
   display: block;
   pointer-events: none;
 }
 
 .cd-hanging-row {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-around;
-  gap: 10px;
-  margin-top: -10px;
-  padding: 0 10px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+  justify-items: center;
+  gap: clamp(6px, 2.2vw, 12px);
+  width: 100%;
+  margin-top: -12px;
+  padding: 0 8px;
 }
 
 .cd-hanging-item {
@@ -2307,7 +2323,7 @@ body.is-low-perf .section-nav-dots {
 }
 
 .cd-hanging-frame {
-  width: clamp(68px, 19vw, 88px);
+  width: clamp(92px, 27.5vw, 126px);
   aspect-ratio: 3 / 4;
   padding: 4px 4px 8px;
   border-radius: 12px;
@@ -2339,16 +2355,17 @@ body.is-low-perf .section-nav-dots {
 }
 
 #countdown .section-title {
-  margin-bottom: clamp(8px, 1.4vh, 14px);
+  margin-bottom: 4px;
 }
 
-#countdown .scroll-cue {
-  margin-top: clamp(8px, 1.5vh, 14px);
+#countdown > .scroll-cue {
+  margin-top: clamp(4px, 1vh, 10px);
+  margin-bottom: 0;
 }
 
 @media (max-height: 700px), (max-width: 380px) {
-  .countdown-card {
-    padding: 10px 12px;
+  #countdown .countdown-card {
+    padding: 2px 4px;
   }
 
   .countdown-date-pill {
@@ -2380,7 +2397,7 @@ body.is-low-perf .section-nav-dots {
   }
 
   .cd-hanging-gallery {
-    margin-top: 6px;
+    margin-top: 4px;
   }
 
   .cd-chain-drop {
@@ -2392,7 +2409,7 @@ body.is-low-perf .section-nav-dots {
   }
 
   .cd-hanging-frame {
-    width: clamp(58px, 17vw, 72px);
+    width: clamp(78px, 24.5vw, 98px);
     padding: 3px 3px 6px;
     border-radius: 10px;
   }
@@ -2400,8 +2417,7 @@ body.is-low-perf .section-nav-dots {
 
 @media (max-height: 620px) {
   #countdown {
-    padding-top: 12px;
-    padding-bottom: 12px;
+    padding: 8px 4px;
   }
 
   #countdown .section-eyebrow {
@@ -2410,16 +2426,16 @@ body.is-low-perf .section-nav-dots {
   }
 
   #countdown .section-title {
-    margin-bottom: 6px;
-    font-size: 1.5rem;
+    margin-bottom: 4px;
+    font-size: 1.48rem;
   }
 
-  .countdown-card {
-    padding: 8px 10px;
+  #countdown .countdown-card {
+    padding: 2px 4px;
   }
 
   .cd-couple-oval-frame {
-    width: 74px;
+    width: 72px;
     padding: 4px;
   }
 
@@ -2428,11 +2444,11 @@ body.is-low-perf .section-nav-dots {
   }
 
   .cd-hanging-frame {
-    width: 54px;
+    width: clamp(68px, 23vw, 80px);
   }
 
-  #countdown .scroll-cue {
-    margin-top: 6px;
+  #countdown > .scroll-cue {
+    margin-top: 4px;
     min-height: 36px;
     padding: 6px 14px;
   }
@@ -4363,9 +4379,9 @@ body.is-low-perf .section-nav-dots {
               stroke-dasharray="3 3"
               stroke-linecap="round"
             />
-            <circle cx="64" cy="11" r="2.6" fill="#F8BBD0" stroke="#D86597" stroke-width="1" />
+            <circle cx="60" cy="11" r="2.6" fill="#F8BBD0" stroke="#D86597" stroke-width="1" />
             <circle cx="180" cy="6" r="2.8" fill="#F8BBD0" stroke="#D86597" stroke-width="1" />
-            <circle cx="296" cy="11" r="2.6" fill="#F8BBD0" stroke="#D86597" stroke-width="1" />
+            <circle cx="300" cy="11" r="2.6" fill="#F8BBD0" stroke="#D86597" stroke-width="1" />
           </svg>
 
           <div class="cd-hanging-row">
