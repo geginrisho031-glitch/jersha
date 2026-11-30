@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FCE4EC">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Private Admin — Jersha's Birthday Wish 🤍💗</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤍</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/admin.css">
+</head>
+<body>
+  <main class="admin-shell">
+    <header class="admin-header">
+      <div class="section-eyebrow">
+        <span>Private Creator View</span>
+        <span class="white-heart-glow" aria-hidden="true">🤍</span>
+      </div>
+      <h1 class="admin-title">Jersha's Wish Vault</h1>
+      <p class="admin-subtitle">Protected Firebase administrator dashboard</p>
+    </header>
+
+    <!-- Administrator Login Gate -->
+    <section class="glass-card admin-card" id="adminLoginCard" aria-label="Administrator login">
+      <h2 class="admin-card-title">Administrator Sign In</h2>
+      <p class="admin-helper">
+        Sign in with your authorized Firebase administrator account to view Jersha's birthday wishes.
+      </p>
+
+      <form id="adminLoginForm" class="admin-form" novalidate>
+        <div class="admin-field">
+          <label for="adminEmail">Email</label>
+          <input
+            type="email"
+            id="adminEmail"
+            name="email"
+            autocomplete="username"
+            required
+            placeholder="admin@example.com"
+          >
+        </div>
+
+        <div class="admin-field">
+          <label for="adminPassword">Password</label>
+          <input
+            type="password"
+            id="adminPassword"
+            name="password"
+            autocomplete="current-password"
+            required
+            placeholder="Enter password"
+          >
+        </div>
+
+        <p class="admin-error" id="adminAuthError" role="alert" hidden></p>
+
+        <button type="submit" class="btn-romantic admin-submit" id="adminLoginBtn">
+          <span>Sign In Privately</span>
+          <span aria-hidden="true">🤍</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Protected Dashboard Overview (Hidden until authorized UID logs in) -->
+    <section class="glass-card admin-card" id="adminDashboardCard" aria-label="Administrator wish overview" hidden>
+      <div class="admin-dash-top">
+        <span class="admin-live-pill">
+          <span class="admin-live-dot" aria-hidden="true"></span>
+          <span>Live Firestore Sync</span>
+        </span>
+        <button type="button" class="btn-ghost admin-signout-btn" id="adminSignOutBtn">
+          Logout
+        </button>
+      </div>
+
+      <div class="admin-overview-grid">
+        <div class="admin-stat-box">
+          <span class="admin-stat-label">Total Wishes Received</span>
+          <strong class="admin-stat-value" id="adminTotalWishes">0</strong>
+        </div>
+        <div class="admin-stat-box">
+          <span class="admin-stat-label">Sender</span>
+          <strong class="admin-stat-value admin-stat-sender"><span id="adminSenderName">Jersha</span> 🤍</strong>
+        </div>
+      </div>
+
+      <div class="admin-timestamps">
+        <div><strong>Created:</strong> <span id="adminCreatedAt">—</span></div>
+        <div><strong>Last Updated:</strong> <span id="adminUpdatedAt">—</span></div>
+      </div>
+
+      <div class="admin-wish-box">
+        <p class="admin-wish-label">Latest Wish</p>
+        <p class="admin-wish-text is-empty" id="adminWishText">No birthday wish has been saved yet.</p>
+      </div>
+
+      <div class="admin-actions">
+        <button type="button" class="btn-ghost admin-delete-btn" id="adminDeleteBtn" hidden>
+          Delete Latest Legacy Wish
+        </button>
+
+        <div class="admin-confirm-bar" id="adminDeleteConfirm" hidden>
+          <span>Permanently delete this wish from Firestore?</span>
+          <div class="admin-confirm-btns">
+            <button type="button" class="btn-romantic admin-confirm-yes" id="adminConfirmDeleteBtn">Yes, Delete</button>
+            <button type="button" class="btn-ghost" id="adminCancelDeleteBtn">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wish History Section -->
+      <div class="admin-history-section" id="adminHistorySection">
+        <div class="admin-history-header">
+          <h2 class="admin-history-title">Wish History</h2>
+          <span class="admin-history-badge" id="adminHistoryBadge">0 messages</span>
+        </div>
+
+        <div class="admin-history-list" id="adminHistoryList">
+          <p class="admin-history-empty" id="adminHistoryEmpty">No wishes in history yet.</p>
+        </div>
+      </div>
+
+      <!-- Hug Button Activity Section -->
+      <div class="admin-history-section admin-hug-section" id="adminHugActivitySection">
+        <div class="admin-history-header">
+          <h2 class="admin-history-title">Hug Button Activity</h2>
+          <div class="admin-hug-header-actions">
+            <span class="admin-history-badge" id="adminHugTotalBadge">0 clicks</span>
+            <button type="button" class="btn-ghost admin-hug-clear-btn" id="adminClearHugClicksBtn" hidden>Clear All Clicks</button>
+          </div>
+        </div>
+
+        <div class="history-confirm-row admin-hug-clear-confirm" id="adminClearHugConfirm" hidden>
+          <span>Are you sure you want to delete all hug click history?</span>
+          <div class="history-confirm-btns">
+            <button type="button" class="btn-romantic history-confirm-yes" id="adminConfirmClearHugBtn">Yes, Clear All</button>
+            <button type="button" class="btn-ghost history-delete-btn" id="adminCancelClearHugBtn">Cancel</button>
+          </div>
+        </div>
+
+        <div class="admin-hug-summary">
+          <span class="admin-overview-label">Total Hug Clicks</span>
+          <strong class="admin-hug-total-count" id="adminHugTotalCount">0</strong>
+        </div>
+
+        <div class="admin-history-list" id="adminHugClicksList">
+          <p class="admin-history-empty" id="adminHugEmpty">No hug clicks recorded yet.</p>
+        </div>
+      </div>
+
+      <p class="admin-error" id="adminDashError" role="alert" hidden></p>
+    </section>
+
+    <footer class="admin-footer">
+      <a href="../index.html" class="admin-back-link">← Return to Jersha's Birthday World</a>
+    </footer>
+  </main>
+
+  <script type="module" src="../scripts/admin.js"></script>
+</body>
+</html>

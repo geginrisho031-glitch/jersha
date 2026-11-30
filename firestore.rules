@@ -1,0 +1,121 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.uid == "N9YBHvaX8WdJFSOF5xYCbMutRhJ2";
+    }
+
+    function isValidSenderName(name) {
+      return name is string && (name == 'Jerisha' || name == 'Jersha');
+    }
+
+    function isValidWishData(data) {
+      return data.keys().hasAll(['senderName', 'wishText', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['senderName', 'wishText', 'createdAt', 'updatedAt'])
+        && isValidSenderName(data.senderName)
+        && data.wishText is string
+        && data.wishText.size() <= 2000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidNewWishMessage(data) {
+      return data.keys().hasAll(['senderName', 'wishText', 'ownerUid', 'createdAt'])
+        && data.keys().hasOnly(['senderName', 'wishText', 'ownerUid', 'createdAt'])
+        && isValidSenderName(data.senderName)
+        && data.wishText is string
+        && data.wishText.size() > 0
+        && data.wishText.trim().size() > 0
+        && data.wishText.size() <= 2000
+        && data.ownerUid is string
+        && data.ownerUid == request.auth.uid
+        && data.createdAt is timestamp
+        && data.createdAt == request.time;
+    }
+
+    function isValidUpdatedWishMessage(nextData, prevData) {
+      return nextData.keys().hasAll(['senderName', 'wishText', 'ownerUid', 'createdAt'])
+        && nextData.keys().hasOnly(['senderName', 'wishText', 'ownerUid', 'createdAt'])
+        && nextData.senderName == prevData.senderName
+        && nextData.ownerUid == prevData.ownerUid
+        && nextData.createdAt == prevData.createdAt
+        && nextData.wishText is string
+        && nextData.wishText.size() > 0
+        && nextData.wishText.trim().size() > 0
+        && nextData.wishText.size() <= 2000;
+    }
+
+    match /birthday_wishes/{userId} {
+      // Preserved legacy collection: anonymous owner or Admin may read own doc; Admin may list & delete
+      allow get: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isSignedIn()
+        && request.auth.uid == userId
+        && isValidWishData(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if isSignedIn()
+        && request.auth.uid == userId
+        && isValidWishData(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if isAdmin();
+    }
+
+    match /birthday_wish_messages/{messageId} {
+      // Only the message owner or configured administrator may read an individual wish document
+      allow get: if isSignedIn() && (resource == null || resource.data.ownerUid == request.auth.uid || isAdmin());
+
+      // Only the configured administrator UID may list all wish documents
+      allow list: if isAdmin();
+
+      // Authenticated visitors may create non-empty wish documents bound to their own UID
+      allow create: if isSignedIn() && isValidNewWishMessage(request.resource.data);
+
+      // Authenticated owners may update only their own wish text while editing/backspacing
+      allow update: if isSignedIn()
+        && resource != null
+        && resource.data.ownerUid == request.auth.uid
+        && isValidUpdatedWishMessage(request.resource.data, resource.data);
+
+      // Only the configured administrator UID may delete wish documents
+      allow delete: if isAdmin();
+    }
+
+    function isValidHugClick(data) {
+      return data.keys().hasAll(['eventType', 'clickedAt', 'visitorUid'])
+        && data.keys().hasOnly(['eventType', 'clickedAt', 'visitorUid'])
+        && data.eventType == 'hug_button_click'
+        && data.clickedAt is timestamp
+        && data.clickedAt == request.time
+        && (
+          data.visitorUid == null ||
+          (data.visitorUid is string && data.visitorUid == request.auth.uid)
+        );
+    }
+
+    match /hug_button_clicks/{clickId} {
+      // Only the configured administrator UID may view recorded hug clicks
+      allow get, list: if isAdmin();
+
+      // Any signed-in visitor (including Anonymous Auth) may create one new click event
+      allow create: if isSignedIn() && isValidHugClick(request.resource.data);
+
+      // Click events cannot be modified, and only the authenticated admin UID may delete them
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // Deny all other collections and paths by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
